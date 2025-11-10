@@ -3,11 +3,23 @@
 import { signIn } from "@/auth";
 import { prisma } from "@/prisma/prisma";
 import { hash, genSalt } from "bcryptjs";
+import { headers } from "next/headers";
+import { rateLimit } from "@/lib/rateLimiter";
+import { redirect } from "next/navigation";
 
 export const signInWithCredentials = async ({
   email,
   password,
 }: Pick<AuthCredential, "email" | "password">) => {
+  const ip = (await headers()).get("x-forwarded-for") || "127.0.0.1";
+  const { allowed } = await rateLimit({
+    key: `rate_limit:${ip}`,
+    limit: 10, // 10 requests
+    window: 60, // per 60 seconds
+  });
+
+  if (!allowed) return redirect("/too-fast");
+
   try {
     const result = await signIn("credentials", {
       email,
@@ -26,6 +38,16 @@ export const signInWithCredentials = async ({
 
 export const signUp = async (params: AuthCredential) => {
   const { fullName, email, password, universityId, universityCard } = params;
+
+  const ip = (await headers()).get("x-forwarded-for") || "127.0.0.1";
+  const { allowed } = await rateLimit({
+    key: `rate_limit:${ip}`,
+    limit: 10, // 10 requests
+    window: 60, // per 60 seconds
+  });
+
+  if (!allowed) return redirect("/too-fast");
+
   const exitingUser = await prisma.user.findUnique({
     where: { email },
   });
