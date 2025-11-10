@@ -1,0 +1,55 @@
+// Define the custom database ENUM types first
+enum Status {
+  PENDING
+  APPROVED
+  REJECTED
+  // Add other status values as needed
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+// Map the table to a Prisma model
+model User {
+  // id (uuid("id").notNull().primaryKey().defaultRandom().unique())
+  // Use String for UUID and @default(uuid()) for random generation.
+  id String @id @default(uuid())
+
+  // fullName (varchar("full_name", { length: 255 }).notNull())
+  fullName String @map("full_name") @db.VarChar(255)
+
+  // email (text("email").notNull().unique())
+  email String @unique
+
+  // universityId (integer("university_id").notNull().unique())
+  // This looks like a unique foreign key or identifier, not a standard auto-incrementing ID.
+  universityId Int @unique @map("university_id")
+
+  // password (text("password").notNull())
+  password String
+
+  // universityCard (text("university_card").notNull())
+  universityCard String @map("university_card")
+
+  // status (STATUS_ENUM("status").default("PENDING"))
+  status Status @default(PENDING)
+
+  // role (ROLE_ENUM("role").default("USER"))
+  role Role @default(USER)
+
+  // lastActivityDate (date("last_activity_date").defaultNow())
+  // Prisma doesn't have a direct date-only defaultNow equivalent; DateTime is often used
+  // and set to date-only in the migration, but we use @default(now()) here.
+  lastActivityDate DateTime @default(now()) @map("last_activity_date") @db.Date
+
+  // createdAt (timestamp("created_at", { withTimezone: true }).defaultNow())
+  // DateTime maps to timestamp with timezone in PostgreSQL.
+  createdAt DateTime @default(now()) @map("created_at")
+
+  // Explicitly map the model name if your table name differs from the model name.
+  // Since your Drizzle table is named "users", this is optional unless you want
+  // a different casing for the table.
+  @@map("users")
+}
