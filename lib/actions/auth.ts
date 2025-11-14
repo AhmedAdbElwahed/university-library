@@ -6,6 +6,7 @@ import { hash, genSalt } from "bcryptjs";
 import { headers } from "next/headers";
 import { rateLimit } from "@/lib/rateLimiter";
 import { redirect } from "next/navigation";
+import config from "../config";
 
 export const signInWithCredentials = async ({
   email,
@@ -67,6 +68,17 @@ export const signUp = async (params: AuthCredential) => {
         universityCard: universityCard,
       },
     });
+
+    const data = await fetch(config.env.workflow.n8nUserOnboarding!, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email,
+        name: fullName,
+      }),
+    });
+
+    console.log(await data.json());
 
     await signInWithCredentials({ email, password });
     return { success: true };

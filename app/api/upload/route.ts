@@ -17,7 +17,12 @@ export async function POST(req: NextRequest) {
   const filePath = path.join(uploadsDir, file.name);
   fs.writeFileSync(filePath, buffer);
 
-  return NextResponse.json({
-    fileUrl: `/uploads/${file.name}`,
-  });
+  return NextResponse.json(
+    {
+      fileUrl: `/uploads/${file.name}`,
+    },
+    {
+      status: 200,
+    },
+  );
 }

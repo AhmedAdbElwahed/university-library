@@ -17,6 +17,7 @@ const page = () => {
         fullName: "",
         universityId: 0,
         universityCard: "",
+        isEmailServiceSub: false,
       }}
     />
   );

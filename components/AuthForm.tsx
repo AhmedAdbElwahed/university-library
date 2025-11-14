@@ -28,6 +28,8 @@ import { FIELD_NAMES, FIELD_TYPES } from "@/constants";
 import FileUpload from "@/components/ImageUpload";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
 
 interface Props<T extends FieldValues> {
   schema: ZodType<T>;
@@ -106,6 +108,24 @@ const AuthForm = <T extends FieldValues>({
                         variant="dark"
                         onFileChange={field.onChange}
                       />
+                    ) : field.name === "isEmailServiceSub" ? (
+                      <div className="flex items-start gap-3">
+                        <Checkbox
+                          id="terms-2"
+                          className="text-black"
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                        <div className="grid gap-2">
+                          <Label htmlFor="terms-2">
+                            Accept terms and conditions
+                          </Label>
+                          <p className="text-muted-foreground text-sm">
+                            By clicking this checkbox, you agree to the terms
+                            and conditions.
+                          </p>
+                        </div>
+                      </div>
                     ) : (
                       <Input
                         required

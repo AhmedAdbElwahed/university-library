@@ -39,6 +39,8 @@ model User {
   // role (ROLE_ENUM("role").default("USER"))
   role Role @default(USER)
 
+  isEmailServiceSub Boolean @default(false) @map("is_email_service_sub")
+
   // lastActivityDate (date("last_activity_date").defaultNow())
   // Prisma doesn't have a direct date-only defaultNow equivalent; DateTime is often used
   // and set to date-only in the migration, but we use @default(now()) here.

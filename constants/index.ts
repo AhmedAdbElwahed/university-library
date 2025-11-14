@@ -356,6 +356,7 @@ export const FIELD_NAMES = {
   universityId: "University ID Number",
   password: "Password",
   universityCard: "Upload University ID Card",
+  isEmailServiceSub: "",
 };
 
 export const FIELD_TYPES = {
@@ -363,4 +364,5 @@ export const FIELD_TYPES = {
   email: "email",
   universityId: "number",
   password: "password",
+  isEmailServiceSub: "checkbox",
 };
