@@ -3,6 +3,7 @@ import "../globals.css";
 import { auth } from "@/auth";
 import { redirect } from "next/navigation";
 import Sidebar from "@/components/admin/Sidebar";
+import Header from "@/components/admin/Header";
 
 const Layout = async ({ children }: { children: React.ReactNode }) => {
   const session = await auth();
@@ -12,7 +13,7 @@ const Layout = async ({ children }: { children: React.ReactNode }) => {
     <main className="flex min-h-screen w-full flex-row">
       <Sidebar session={session} />
       <div className="admin-container">
-        <p>Header</p>
+        <Header session={session} />
         {children}
       </div>
     </main>

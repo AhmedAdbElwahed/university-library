@@ -1,5 +1,4 @@
 import { createClient } from "redis";
-import config from "@/lib/config";
 
 const redis = createClient();
 

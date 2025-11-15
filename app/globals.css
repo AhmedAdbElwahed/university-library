@@ -143,32 +143,6 @@
 }
 
 
-/* @layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-} */
-
-@layer base {
-  :root {
-    --radius: 0.5rem;
-  }
-
-  .hide-scrollbar::-webkit-scrollbar {
-    width: 0;
-    height: 0;
-  }
-
-  .hide-scrollbar::-webkit-scrollbar-track,
-  .hide-scrollbar::-webkit-scrollbar-thumb,
-  .hide-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: transparent;
-  }
-}
-
 @layer components {
   .form-btn {
     @apply bg-primary text-dark-100 hover:bg-primary inline-flex min-h-14 w-full items-center justify-center rounded-md px-6 py-2 font-bold text-base!;
@@ -373,7 +347,7 @@
   }
 
   .back-btn {
-    @apply mb-10 w-fit border border-light-300 bg-white text-xs font-medium text-dark-200 hover:bg-light-300!;
+    @apply mb-10 w-fit border border-light-300 text-xs font-medium text-dark-200 hover:bg-blue-300!;
   }
 
   /* Confirmation Dialog */
